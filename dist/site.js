@@ -63,3 +63,14 @@ if (form) {
     window.location.assign(whatsapp.href);
   });
 }
+
+const journey = document.querySelector('.journey');
+if (journey && !motion.matches && 'IntersectionObserver' in window) {
+  const journeyObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      journey.classList.add('is-animating');
+      journeyObserver.disconnect();
+    }
+  });
+  journeyObserver.observe(journey.querySelector('h3'));
+}

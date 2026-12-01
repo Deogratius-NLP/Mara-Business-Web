@@ -272,3 +272,59 @@
     background-size: clamp(10rem, 57vw, 19rem) auto, auto;
   }
 }
+
+.journey li {
+  --stage-delay: 0ms;
+}
+
+.journey li:nth-child(2) { --stage-delay: 650ms; --stage-position: 50%; }
+.journey li:nth-child(3) { --stage-delay: 1300ms; --stage-position: 100%; }
+
+.journey .process-model {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  aspect-ratio: 1;
+  background: url("assets/export-process-icons.png") var(--stage-position, 0%) center / 300% 100% no-repeat;
+  transform-origin: center 70%;
+}
+
+.journey li:not(:last-child)::after {
+  top: clamp(2.25rem, 6vw, 5rem);
+  right: calc(-1 * clamp(1.5rem, 4vw, 4rem));
+  width: clamp(1.75rem, 5vw, 4.75rem);
+  height: 2.25rem;
+  border: 0;
+  background: url("assets/process-arrow.svg") center / contain no-repeat;
+}
+
+@media (max-width: 760px) {
+  .journey .process-model { width: min(100%, 10rem); }
+  .journey li:not(:last-child)::after {
+    display: block;
+    top: auto;
+    bottom: -1.55rem;
+    right: .25rem;
+    width: 2.25rem;
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey.is-animating .process-model {
+    animation: process-lift 1100ms ease-in-out var(--stage-delay) both;
+  }
+  .journey.is-animating li:not(:last-child)::after {
+    animation: process-connector 750ms ease-in-out calc(var(--stage-delay) + 330ms) both;
+  }
+}
+
+@keyframes process-lift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-.65rem) rotate(-4deg); }
+}
+
+@keyframes process-connector {
+  0%, 100% { opacity: .72; }
+  50% { opacity: 1; filter: saturate(1.45); }
+}
