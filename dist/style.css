@@ -371,24 +371,16 @@
     position: relative;
     overflow: clip;
   }
-  .journey.is-looping ol::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: .65rem;
-    width: 3.25rem;
-    height: 2rem;
-    background: url("assets/process-arrow.svg") center / contain no-repeat;
-    transform: translateX(-50%) rotate(90deg);
-    pointer-events: none;
-  }
-  .journey.is-looping li { padding-bottom: 3.35rem; }
 }
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .journey.is-looping ol::after {
+    content: "";
+    position: absolute;
     top: 39%;
-    bottom: auto;
+    left: 50%;
+    background: url("assets/process-arrow.svg") center / contain no-repeat;
+    pointer-events: none;
     width: clamp(3rem, 7vw, 6rem);
     height: 3.5rem;
     transform: translate(-50%, -50%);
