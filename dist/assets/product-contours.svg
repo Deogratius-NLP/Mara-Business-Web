@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <defs>
+    <linearGradient id="contour-ink" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfb985" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#cfb985" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#contour-ink)" stroke-width="1.2">
+  <path transform="translate(0 0) scale(1)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(13 -2) scale(1.065)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(26 -4) scale(1.13)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(39 -6) scale(1.195)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(52 -8) scale(1.26)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(65 -10) scale(1.325)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(78 -12) scale(1.3900000000000001)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(91 -14) scale(1.455)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(104 -16) scale(1.52)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  <path transform="translate(117 -18) scale(1.585)" d="M292-45C242-15 247 28 214 49c-31 21-84 4-109 36-25 34 11 59 41 60 33 1 44 20 73 24 51 8 89-46 173-25"/>
+  </g>
+</svg>

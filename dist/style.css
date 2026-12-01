@@ -260,3 +260,15 @@
     background: #173b30e8;
   }
 }
+
+#products {
+  background:
+    url("assets/product-contours.svg") top right / clamp(12rem, 32vw, 26rem) auto no-repeat,
+    linear-gradient(155deg, var(--green) 12%, #21483b 70%, var(--green));
+}
+
+@media (max-width: 760px) {
+  #products {
+    background-size: clamp(10rem, 57vw, 19rem) auto, auto;
+  }
+}
