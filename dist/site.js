@@ -33,7 +33,7 @@ if (form) {
     const fields = new FormData(form);
     const labels = {company:'Company',email:'Work email',product:'Product',quantity:'Estimated quantity',destination:'Destination country or port',notes:'Notes'};
     const lines = Object.entries(labels).map(([key, label]) => label + ': ' + fields.get(key).trim());
-    const message = ['MARA BUSINESS — quote request', '', ...lines].join('\n');
+    const message = ['MARA BUSINESS GROUP — quote request', '', ...lines].join('\n');
     const whatsapp = new URL('https://wa.me/255651728851');
     whatsapp.searchParams.set('text', message);
     window.location.assign(whatsapp.href);

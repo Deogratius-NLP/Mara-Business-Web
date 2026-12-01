@@ -1,4 +1,4 @@
-# MARA BUSINESS
+# MARA BUSINESS GROUP
 
 ## Local preview
 
