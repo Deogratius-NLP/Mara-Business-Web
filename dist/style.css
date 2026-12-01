@@ -310,21 +310,58 @@
   }
 }
 
+.journey-toggle { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .journey.is-animating .process-model {
-    animation: process-lift 1100ms ease-in-out var(--stage-delay) both;
+  .journey.is-looping ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block: 1px solid var(--stone);
+    background: radial-gradient(ellipse at 50% 35%, #e8e9d5, transparent 72%);
   }
-  .journey.is-animating li:not(:last-child)::after {
-    animation: process-connector 750ms ease-in-out calc(var(--stage-delay) + 330ms) both;
+
+  .journey.is-looping li {
+    grid-area: 1 / 1;
+    align-self: stretch;
+    padding: 1.25rem 1rem 1.75rem;
+    border: 0;
+    text-align: center;
+    animation: journey-cycle 12s linear infinite;
+  }
+
+  .journey.is-looping li:nth-child(2) { animation-delay: -8s; }
+  .journey.is-looping li:nth-child(3) { animation-delay: -4s; }
+  .journey.is-looping li::after { display: none; }
+
+  .journey.is-looping .process-model {
+    width: min(15rem, 100%);
+    margin-inline: auto;
+    animation: journey-float 4s ease-in-out infinite;
+  }
+
+  .journey.is-looping p {
+    max-width: 34ch;
+    margin-inline: auto;
+  }
+
+  .journey.is-looping.is-paused li,
+  .journey.is-looping.is-paused .process-model { animation-play-state: paused; }
+
+  .journey.is-looping .journey-toggle {
+    display: inline-flex;
+    margin-top: 1rem;
   }
 }
 
-@keyframes process-lift {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  45% { transform: translateY(-.65rem) rotate(-4deg); }
+@keyframes journey-cycle {
+  0%, 26% { opacity: 1; visibility: visible; transform: translateX(0); }
+  33.333%, 92% { opacity: 0; visibility: hidden; transform: translateX(0); }
+  93% { opacity: 0; visibility: visible; transform: translateX(1rem); }
+  100% { opacity: 1; visibility: visible; transform: translateX(0); }
 }
 
-@keyframes process-connector {
-  0%, 100% { opacity: .72; }
-  50% { opacity: 1; filter: saturate(1.45); }
+@keyframes journey-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-.45rem) rotate(2deg); }
 }

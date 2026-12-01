@@ -65,12 +65,13 @@ if (form) {
 }
 
 const journey = document.querySelector('.journey');
-if (journey && !motion.matches && 'IntersectionObserver' in window) {
-  const journeyObserver = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) {
-      journey.classList.add('is-animating');
-      journeyObserver.disconnect();
-    }
+if (journey) {
+  const toggle = journey.querySelector('.journey-toggle');
+  const syncMotion = () => journey.classList.toggle('is-looping', !motion.matches);
+  syncMotion();
+  motion.addEventListener('change', syncMotion);
+  toggle.addEventListener('click', () => {
+    const paused = journey.classList.toggle('is-paused');
+    toggle.textContent = paused ? 'Play process' : 'Pause process';
   });
-  journeyObserver.observe(journey.querySelector('h3'));
 }
