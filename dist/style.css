@@ -357,11 +357,54 @@
 @keyframes journey-cycle {
   0%, 26% { opacity: 1; visibility: visible; transform: translateX(0); }
   33.333%, 92% { opacity: 0; visibility: hidden; transform: translateX(0); }
-  93% { opacity: 0; visibility: visible; transform: translateX(1rem); }
+  93% { opacity: 0; visibility: visible; transform: translateY(1rem); }
   100% { opacity: 1; visibility: visible; transform: translateX(0); }
 }
 
 @keyframes journey-float {
   0%, 100% { transform: translateY(0) rotate(-2deg); }
   50% { transform: translateY(-.45rem) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey.is-looping ol {
+    position: relative;
+    overflow: clip;
+  }
+  .journey.is-looping ol::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: .65rem;
+    width: 3.25rem;
+    height: 2rem;
+    background: url("assets/process-arrow.svg") center / contain no-repeat;
+    transform: translateX(-50%) rotate(90deg);
+    pointer-events: none;
+  }
+  .journey.is-looping li { padding-bottom: 3.35rem; }
+}
+
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .journey.is-looping ol::after {
+    top: 39%;
+    bottom: auto;
+    width: clamp(3rem, 7vw, 6rem);
+    height: 3.5rem;
+    transform: translate(-50%, -50%);
+  }
+  .journey.is-looping li {
+    width: 50%;
+    padding: 1.25rem clamp(1rem, 5vw, 5rem) 1.75rem;
+    animation-name: journey-pair;
+  }
+}
+
+@keyframes journey-pair {
+  0%, 26% { opacity: 1; visibility: visible; transform: translateX(0); }
+  33.333% { opacity: 0; visibility: hidden; transform: translateX(-14%); }
+  59% { opacity: 0; visibility: hidden; transform: translateX(114%); }
+  60% { opacity: 0; visibility: visible; transform: translateX(114%); }
+  66.667%, 93% { opacity: 1; visibility: visible; transform: translateX(100%); }
+  100% { opacity: 1; visibility: visible; transform: translateX(0); }
 }
