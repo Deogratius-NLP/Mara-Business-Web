@@ -1,3 +1,27 @@
+const menuButton = document.querySelector('.menu-toggle');
+if (menuButton) {
+  const menu = document.getElementById(menuButton.getAttribute('aria-controls'));
+  const mobile = matchMedia('(max-width: 900px)');
+  const isOpen = () => menuButton.getAttribute('aria-expanded') === 'true';
+  const setOpen = open => menuButton.setAttribute('aria-expanded', String(open));
+
+  menuButton.hidden = false;
+  menuButton.addEventListener('click', () => setOpen(!isOpen()));
+  menu.addEventListener('click', event => {
+    if (mobile.matches && event.target.closest('a')) {
+      if (document.activeElement === event.target.closest('a')) menuButton.focus();
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      menuButton.focus();
+    }
+  });
+  mobile.addEventListener('change', () => setOpen(false));
+}
+
 const video = document.querySelector('.hero-media video');
 const control = document.querySelector('.play');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
