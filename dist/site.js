@@ -44,9 +44,10 @@ if (!motion.matches && 'IntersectionObserver' in window) {
   }, { threshold: 0.18 });
   const productHeading = document.querySelector('.products-heading');
   if (productHeading && matchMedia('(max-width: 760px)').matches) observer.observe(productHeading);
-  document.querySelectorAll('.catalog img').forEach((photo, index) => {
-    photo.style.setProperty('--delay', matchMedia('(min-width: 761px)').matches ? index * 75 + 'ms' : '0ms');
-    observer.observe(photo);
+  const desktopCatalog = matchMedia('(min-width: 761px)').matches;
+  document.querySelectorAll('#products .catalog article').forEach((card, index) => {
+    card.style.setProperty('--delay', desktopCatalog ? index * 90 + 'ms' : '0ms');
+    observer.observe(card);
   });
 }
 const form = document.querySelector('#quote');
