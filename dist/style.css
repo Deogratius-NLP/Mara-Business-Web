@@ -434,3 +434,63 @@
   from { opacity: 0; transform: translateY(1.4rem); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.catalog-photo { display: block; overflow: hidden; }
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 35%) {
+  @media (prefers-reduced-motion: no-preference) {
+    #products .catalog article { view-timeline: --product-card block; }
+    #products .catalog article.reveal { animation: none; }
+
+    #products .catalog :is(h3, .catalog-photo, img, .catalog-link-label, p) {
+      animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(.2, .7, .26, 1);
+      animation-timeline: --product-card;
+    }
+
+    #products .catalog h3 {
+      animation-name: catalog-title-in;
+      animation-range: entry 0% cover 25%;
+    }
+    #products .catalog .catalog-photo {
+      animation-name: catalog-aperture;
+      animation-range: entry 0% cover 40%;
+    }
+    #products .catalog img {
+      animation-name: catalog-photo-settle;
+      animation-range: entry 0% cover 48%;
+    }
+    #products .catalog .catalog-link-label {
+      animation-name: catalog-details-in;
+      animation-range: entry 30% cover 43%;
+    }
+    #products .catalog p {
+      animation-name: catalog-details-in;
+      animation-range: entry 55% cover 49%;
+    }
+    #products .catalog article:focus-within :is(h3, .catalog-photo, img, .catalog-link-label, p) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes catalog-title-in {
+  from { opacity: .2; transform: translateY(1.1rem); clip-path: inset(0 0 80%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 -25%); }
+}
+
+@keyframes catalog-aperture {
+  0% { clip-path: inset(47% 20% 47% 20%); transform: perspective(700px) rotateX(9deg) translateY(.9rem); }
+  48% { clip-path: inset(21% 0 21% 0); }
+  100% { clip-path: inset(0); transform: perspective(700px) rotateX(0); }
+}
+
+@keyframes catalog-photo-settle {
+  from { transform: scale(1.22) translateY(4%); }
+  to { transform: scale(1); }
+}
+
+@keyframes catalog-details-in {
+  from { opacity: .1; transform: translateY(.8rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
