@@ -400,3 +400,26 @@
   66.667%, 93% { opacity: 1; visibility: visible; transform: translateX(100%); }
   100% { opacity: 1; visibility: visible; transform: translateX(0); }
 }
+
+@media (max-width: 760px) {
+  .hero + #products {
+    --product-sage: #dce5d6;
+    color: var(--green);
+    background:
+      url("assets/product-contours.svg") top right / clamp(10rem, 57vw, 19rem) auto no-repeat,
+      linear-gradient(180deg, var(--product-sage), #f1f2e8 24rem, var(--ivory));
+  }
+
+  .hero-media::after {
+    background:
+      linear-gradient(0deg, #dce5d6, #dce5d6c4 24%, #dce5d65c 58%, transparent),
+      linear-gradient(90deg, #0c261ff0, #0c261f8c 75%, #0c261f66);
+    background-position: center bottom, center;
+    background-size: 100% clamp(4.5rem, 21vw, 7rem), cover;
+    background-repeat: no-repeat;
+  }
+
+  #products .catalog article { border-color: #b5c3b4; }
+  #products .catalog span { color: var(--green); }
+  #products a:focus-visible { outline-color: var(--green); }
+}

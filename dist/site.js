@@ -42,6 +42,8 @@ if (!motion.matches && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     });
   }, { threshold: 0.18 });
+  const productHeading = document.querySelector('.products-heading');
+  if (productHeading && matchMedia('(max-width: 760px)').matches) observer.observe(productHeading);
   document.querySelectorAll('.catalog img').forEach((photo, index) => {
     photo.style.setProperty('--delay', matchMedia('(min-width: 761px)').matches ? index * 75 + 'ms' : '0ms');
     observer.observe(photo);
